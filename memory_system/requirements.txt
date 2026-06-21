@@ -1,0 +1,2 @@
+# Requirements for memory system
+# Add dependencies as needed

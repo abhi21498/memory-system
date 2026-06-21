@@ -1,0 +1,12 @@
+# Constraints Specification
+
+| ID | Description | Rationale | Verification Method |
+|----|-------------|-----------|---------------------|
+| C1 | The system shall not store information that does not improve future behavior (adhering to the core principle: memory is not storage). | To prevent memory pollution and ensure the system remains efficient and purposeful. | Design review; audit of stored memories to verify relevance to future behavior improvement. |
+| C2 | The system must operate within the token limits of the target LLM when composing context. | To avoid exceeding model context window limits, which could cause truncation or errors. | Performance testing with context composition; verify token count stays below LLM limits. |
+| C3 | The system shall not introduce privacy violations by storing or leaking sensitive user data. | To comply with data protection regulations and maintain user trust. | Privacy impact assessment; penetration testing for data leakage. |
+| C4 | The system shall handle retrieval failures gracefully (e.g., by returning empty context or default behavior) without crashing. | To ensure system robustness and availability. | Fault injection testing; verify system remains operational when retrieval fails. |
+| C5 | The system must be compatible with the Hermes Agent framework (as the implementation environment). | To leverage existing tools and infrastructure for deployment. | Integration testing with Hermes Agent; verify memory system loads and functions correctly. |
+| C6 | The system shall not rely on external services that are not approved or available in the deployment environment. | To ensure deployability and reduce dependency risks. | Architecture review; verify all dependencies are internal or approved external services. |
+| C7 | The system must respect user autonomy: users must be able to inspect, delete, or opt out of memory storage. | To comply with ethical AI principles and user rights. | User interface testing; verify controls for memory inspection and deletion are present and functional. |
+| C8 | The system shall not degrade the core conversational latency beyond an acceptable threshold (to be defined). | To maintain user experience quality. | Performance testing; measure end-to-end response time with and without memory system. |

@@ -1,0 +1,15 @@
+# Requirements Specification
+## Functional Requirements
+
+| ID | Description | Rationale | Verification Method |
+|----|-------------|-----------|---------------------|
+| FR1 | The system shall capture meaningful memories from conversations. | To prevent loss of valuable context such as user preferences, goals, and learned facts across conversations. | Inspection of memory logs; verification that memories are stored after user interactions. |
+| FR2 | The system shall classify memories into appropriate memory types (e.g., user_preference, long_term_goal, active_project, communication_style, learned_fact, general). | To enable organized storage and retrieval based on memory semantics. | Unit tests for classification algorithm; review of classified memories in storage. |
+| FR3 | The system shall decide whether information is worth storing based on importance scoring. | To adhere to the core principle: store only information that improves future behavior, avoiding memory pollution. | Validation of importance scoring logic; testing with low/high value inputs. |
+| FR4 | The system shall persist memories safely to survive system restarts. | To ensure long-term retention of user context across sessions. | Restart the system and verify memories are still present. |
+| FR5 | The system shall retrieve only relevant memories for a given query or context. | To provide personalized responses without overwhelming the model with irrelevant data. | Precision and recall tests on memory retrieval; latency measurements. |
+| FR6 | The system shall compose retrieved memories into model context in a format usable by the LLM. | To enable the AI to utilize stored memories for generating personalized responses. | Integration test with LLM; check that context is correctly formed and used. |
+| FR7 | The system shall support forgetting and memory decay to remove outdated or low-importance memories. | To prevent memory pollution and adapt to changing user needs over time. | Verify that memories are faded or removed based on decay policies; check importance scores over time. |
+| FR8 | The system shall prevent cross-user memory leakage by isolating memories per user. | To protect user privacy and ensure data isolation. | Security testing: attempt to access one user's memories as another user; verify isolation. |
+| FR9 | The system shall provide provenance and explainability for each memory (source, timestamp, confidence). | To enable users to trust and understand why certain information is remembered. | Audit trail verification; check that each memory record includes provenance metadata. |
+| FR10| The system shall continuously improve through feedback and reflection (e.g., user corrections, usage patterns). | To enhance memory relevance and accuracy over time based on actual user interactions. | A/B testing with feedback loops; measure improvement in memory precision/recall over time. |
