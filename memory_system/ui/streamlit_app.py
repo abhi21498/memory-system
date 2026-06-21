@@ -4,6 +4,11 @@ from pathlib import Path
 # so that `memory_system` can be imported as a package.
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
+import os
+# Set Streamlit server configuration from environment variables
+os.environ.setdefault("STREAMLIT_SERVER_PORT", os.getenv("PORT", "8501"))
+os.environ.setdefault("STREAMLIT_SERVER_ADDRESS", os.getenv("STREAMLIT_SERVER_ADDRESS", "0.0.0.0"))
+
 import streamlit as st
 from memory_system.memory_layer import MemoryLayer
 from memory_system.mock_services import (
